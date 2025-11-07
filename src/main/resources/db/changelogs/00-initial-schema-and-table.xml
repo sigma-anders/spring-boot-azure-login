@@ -1,0 +1,28 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="0-create-schema" author="Anders Israelsson">
+        <sql>
+            CREATE SCHEMA IF NOT EXISTS sigma_ella;
+        </sql>
+        <rollback>
+            DROP SCHEMA IF EXISTS sigma_ella;
+        </rollback>
+    </changeSet>
+
+    <changeSet id="01-initial-table" author="Anders Israelsson">
+        <sql>
+            CREATE TABLE IF NOT EXISTS sigma_ella.rfp
+            (
+
+            );
+        </sql>
+        <rollback>
+            DROP TABLE sigma_ella.rfp;
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>
+

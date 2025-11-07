@@ -1,0 +1,30 @@
+server:
+  port: 7182
+
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    url: jdbc:postgresql://localhost:5432/ella
+    username: postgres
+    password:
+    hikari:
+      auto-commit: true
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog-master.xml
+  security:
+    oauth2:
+      client:
+        registration:
+          azure:
+            client-id: SCRATCH_CLIENT_ID
+            client-secret: YOUR_CLIENT_SECRET
+            authorization-grant-type: authorization_code
+            redirect-uri: "https://localhost:7182/login/oauth2/code/{registrationId}"
+            scope:
+              - openid
+              - profile
+              - email
+        provider:
+          azure:
+            issuer-uri: https://login.microsoftonline.com/SCRATCH_TENNAT_ID/v2.0
